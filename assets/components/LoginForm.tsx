@@ -17,6 +17,7 @@ import { useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import axios from "axios";
+import * as Location from "expo-location";
 import MaterialIcons from "react-native-vector-icons/MaterialIcons";
 import Toast from "react-native-toast-message";
 import { useTranslation } from "react-i18next";
@@ -41,6 +42,25 @@ type FormValues = {
 const { width } = Dimensions.get("window");
 
 const currentYear = new Date().getFullYear();
+
+// Posizione attuale, oppure {} se negata o non disponibile: il login va avanti comunque
+const getLoginPosition = async () => {
+  try {
+    const { status } = await Location.requestForegroundPermissionsAsync();
+    if (status !== "granted") return {};
+
+    const position = await Promise.race([
+      Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.High }),
+      new Promise<null>((resolve) => setTimeout(() => resolve(null), 8000)),
+    ]);
+    if (!position) return {};
+
+    const { latitude, longitude, accuracy } = position.coords;
+    return { latitude, longitude, accuracy };
+  } catch {
+    return {};
+  }
+};
 
 const LoginForm = () => {
   const { t } = useTranslation();
@@ -79,7 +99,11 @@ const LoginForm = () => {
     setFormErrors({});
 
     try {
-      const response = await axios.post(`${API.BASE_URL}/api/v1/login`, formValues);
+      const position = await getLoginPosition();
+      const response = await axios.post(`${API.BASE_URL}/api/v1/login`, {
+        ...formValues,
+        ...position,
+      });
 
       if (response.data.token) {
         await AsyncStorage.setItem("authToken", response.data.token);

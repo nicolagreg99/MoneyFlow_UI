@@ -20,6 +20,7 @@ type RootStackParamList = {
   InsertExpenses: undefined;
   InsertIncomes: undefined;
   EditUser: undefined;
+  LoginMap: undefined;
 };
 
 type NavigationProp = StackNavigationProp<RootStackParamList, "Menu">;
@@ -199,6 +200,15 @@ const MenuScreen = () => {
                 </TouchableOpacity>
               </View>
             )}
+
+            {/* MAPPA ACCESSI */}
+            <TouchableOpacity
+              style={MenuStyles.menuItem}
+              onPress={() => navigation.navigate("LoginMap")}
+            >
+              <MaterialIcons name="map" size={20} color="#3498DB" />
+              <Text style={MenuStyles.menuLabel}>{t("login_map", "Mappa accessi")}</Text>
+            </TouchableOpacity>
 
             {/* LOGOUT */}
             <TouchableOpacity 

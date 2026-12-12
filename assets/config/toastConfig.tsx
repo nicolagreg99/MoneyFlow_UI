@@ -1,6 +1,7 @@
 import React from "react";
 import { View, Text } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
+import Toast from "react-native-toast-message";
 
 export const toastConfig = {
   success: ({ text1 }: { text1: string }) => (
@@ -64,4 +65,8 @@ export const toastConfig = {
       </Text>
     </View>
   ),
+};
+
+export const showToast = (message: string, type: "success" | "error" = "success") => {
+  Toast.show({ type, text1: message });
 };

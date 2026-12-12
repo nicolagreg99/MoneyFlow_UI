@@ -30,6 +30,7 @@ import AssetScreen from "./assets/components/AssetScreen";
 import InsertAssetScreen from "./assets/components/InsertAssetScreen";
 import TransferAssetScreen from "./assets/components/TransferAssetScreen";
 import AssetDetailsScreen from "./assets/components/AssetDetailsScreen";
+import LoginMapScreen from "./assets/components/LoginMapScreen";
 
 
 // Parametri delle schermate
@@ -49,6 +50,7 @@ export type RootStackParamList = {
   EditTransaction: { transaction: any };
   EditExpenses: { transaction: any };
   AssetView: undefined;
+  LoginMap: undefined;
 };
 
 export type BottomTabParamList = {
@@ -213,6 +215,11 @@ const App = () => {
           name="AssetDetails" 
           component={AssetDetailsScreen}
           options={{ title: "Dettagli Asset" }}
+        />
+        <Stack.Screen
+          name="LoginMap"
+          component={LoginMapScreen}
+          options={({ navigation }) => ({ title: t("login_map", "Mappa accessi"), headerRight: () => <MenuButton navigation={navigation} /> })}
         />
       </Stack.Navigator>
       <Toast config={toastConfig} />
